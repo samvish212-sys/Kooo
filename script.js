@@ -35,7 +35,7 @@ document.getElementById("reportForm").addEventListener("submit",async e=>{
  try{savePosts();render();form.reset();document.getElementById("formMessage").textContent="Your report has been added to this browser’s campus board.";document.getElementById("board").scrollIntoView({behavior:"smooth"})}
  catch{posts.shift();document.getElementById("formMessage").textContent="Could not save this post. Try a smaller photo."}
 });
-document.getElementById("date").valueAsDate=new Date();
+const dateField=document.querySelector('input[name="date"]'); if(dateField) dateField.valueAsDate=new Date();
 document.getElementById("makeQr").addEventListener("click",()=>{
  const target=document.getElementById("qrcode");target.innerHTML="";
  if(typeof QRCode==="undefined"){target.textContent="QR library could not load. Check your internet connection.";return}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>IIIT Bhopal | QR-Tagged Lost & Found</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="student-header">
+    <div class="student-inner">
+      <div class="student-brand">
+        <div class="seal">IIIT<br><span>B</span></div>
+        <div>
+          <p class="eyebrow">INDIAN INSTITUTE OF INFORMATION TECHNOLOGY BHOPAL</p>
+          <h1>Campus Lost &amp; Found</h1>
+          <p class="subhead">QR-Tagged Lost &amp; Found Board · IIIT Bhopal</p>
+        </div>
+      </div>
+      <div class="student-details" aria-label="Student details">
+        <span><b>Name</b> Sarvadanand Vishwakarma</span>
+        <span><b>Scholar No.</b> 26U010047</span>
+        <span><b>Branch</b> ECE - 1</span>
+        <span><b>Course</b> FOCP - ECE 1003</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill">IIIT BHOPAL STUDENT COMMUNITY</span>
+        <h2>Lost something on campus?<br><em>Let’s bring it back.</em></h2>
+        <p>A simple campus feed to report lost belongings, share found items, and help their owners reconnect. Add QR stickers to your valuables so someone can contact you if they find them.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#report">Post an item</a>
+          <a class="button secondary" href="#board">Browse the board</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="qr-card"><div class="qr-mini">▦</div><strong>SCAN TO<br>RECONNECT</strong><small>IIIT BHOPAL</small></div>
+        <span class="float-icon key">⚿</span><span class="float-icon phone">▯</span><span class="float-icon card">▤</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Board summary">
+      <div><strong id="totalCount">0</strong><span>Community posts</span></div>
+      <div><strong id="foundCount">0</strong><span>Found items</span></div>
+      <div><strong id="lostCount">0</strong><span>Lost items</span></div>
+    </section>
+
+    <section class="section" id="board">
+      <div class="section-heading">
+        <div><span class="eyebrow blue">THE CAMPUS FEED</span><h2>Lost &amp; Found Board</h2><p>Search recent reports from around IIIT Bhopal.</p></div>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search item, location, or details…"></label>
+        <select id="typeFilter" aria-label="Filter by post type"><option value="all">All posts</option><option value="lost">Lost</option><option value="found">Found</option></select>
+        <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option> ID Card</option><option>Keys</option><option>Charger</option><option>Electronics</option><option>Books &amp; Notes</option><option>Other</option></select>
+      </div>
+      <div id="itemGrid" class="item-grid"></div>
+      <p id="emptyState" class="empty hidden">No matching posts yet. Try another search or add a report.</p>
+    </section>
+
+    <section class="section report-section" id="report">
+      <div class="report-intro"><span class="eyebrow blue">HELP THE COMMUNITY</span><h2>Post a lost or found item</h2><p>Share only the details needed to identify the item. For safety, arrange handover at a public campus location.</p>
+      <div class="tip"><b>Campus tip</b><span>For ID cards or valuables, hand them to the campus administration/security desk if you cannot safely contact the owner.</span></div></div>
+      <form id="reportForm" class="report-form">
+        <div class="toggle-row"><label><input type="radio" name="postType" value="lost" checked> <span> I lost something</span></label><label><input type="radio" name="postType" value="found"> <span> I found something</span></label></div>
+        <div class="form-grid">
+          <label>Item name<input name="item" required maxlength="60" placeholder="e.g. Black USB-C charger"></label>
+          <label>Category<select name="category" required><option value="">Choose category</option><option>ID Card</option><option>Keys</option><option>Charger</option><option>Electronics</option><option>Books &amp; Notes</option><option>Other</option></select></label>
+          <label>Campus location<input name="location" required maxlength="80" placeholder="e.g. Academic block, lab corridor"></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label class="wide">Description<textarea name="description" rows="3" maxlength="350" placeholder="Colour, distinguishing features, or other useful details…"></textarea></label>
+          <label>Contact name<input name="contact" required maxlength="60" placeholder="Your name"></label>
+          <label>Contact method<input name="contactMethod" required maxlength="80" placeholder="Email or phone (shared publicly)"></label>
+          <label class="wide">Item photo <span class="optional">(optional)</span><input name="photo" type="file" accept="image/*"></label>
+        </div>
+        <button class="button primary submit-button" type="submit">Publish report <span>→</span></button>
+        <p class="form-note">Demo note: posts are saved in this browser using local storage. This static GitHub Pages version does not sync posts between different users or devices.</p>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="qr-section">
+      <div><span class="eyebrow">PERSONAL QR TAGS</span><h2>Make your valuables easier to return.</h2><p>Create a QR tag with a safe contact message. Print it and attach it to your charger case, key ring, or notebook. Avoid putting private information such as your home address on a public tag.</p></div>
+      <div class="qr-tool">
+        <label>Your return message<input id="qrMessage" maxlength="180" value="Hi! You found my item. Please contact me through the IIIT Bhopal Lost & Found board."></label>
+        <button class="button light" id="makeQr" type="button">Generate my QR</button>
+        <div id="qrcode" aria-label="Generated QR code"></div>
+        <button class="text-button" id="printQr" type="button">Print QR sticker ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><div><strong>IIIT Bhopal · Campus Lost &amp; Found</strong><span>Look out for one another. Return what you find.</span></div><span class="footer-note">Student project · FOCP - ECE 1003</span></footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
